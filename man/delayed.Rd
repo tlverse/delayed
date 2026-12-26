@@ -25,6 +25,15 @@ halting computation}
 A Delayed version of a function may be called to generate
 Delayed objects
 }
+\section{Non-standard evaluation}{
+
+Both \code{delayed} and \code{delayed_fun} evaluate all arguments of the
+wrapped call during \code{Delayed} object construction to detect nested
+\code{Delayed} dependencies. Combining \code{delayed} with functions that
+rely on non-standard evaluation (NSE), such as \code{replicate}, evaluates
+the inner expression once upfront rather than repeatedly. Use standard
+evaluation equivalents such as \code{sapply} or \code{lapply} instead.
+}
 \examples{
 d <- delayed(3 + 4)
 d$compute()
