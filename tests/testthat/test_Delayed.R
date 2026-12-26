@@ -97,3 +97,11 @@ test_that("progress bar", {
   d_bundle <- bundle_delayed(d_list)
   res <- d_bundle$compute(progress = TRUE)
 })
+
+test_that("delayed works with standard-evaluation iteration", {
+  set.seed(1234)
+  res_sapply <- delayed(sapply(1:3, function(x) rnorm(10)))$compute()
+  expect_equal(dim(res_sapply), c(10, 3))
+  expect_false(identical(res_sapply[, 1], res_sapply[, 2]))
+  expect_false(identical(res_sapply[, 2], res_sapply[, 3]))
+})
